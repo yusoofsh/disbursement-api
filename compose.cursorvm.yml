@@ -16,6 +16,7 @@ services:
 
   api:
     image: ghcr.io/yusoofsh/disbursement-api@sha256:3193246d3331e4d37dc8f20dd65080a774c9ef2bfff6d09602ca6a4c730b35d5
+    command: ["sh", "-c", "node dist/db/migrate.js && node dist/server.js"]
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
